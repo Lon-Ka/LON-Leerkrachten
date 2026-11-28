@@ -856,6 +856,8 @@ async function uploadFile(sollicitantId, sollicitantNaam, file) {
   return r.json();
 }
 
+function magBeheren() { return ['directeur','systeembeheerder'].includes(String(userAccess?.rol||'').toLowerCase()); }
+
 // Upload naar een vrij pad in de documentbibliotheek van de site (mappen worden automatisch aangemaakt)
 async function uploadFileToPath(folderPath, fileName, file) {
   const tk = await getToken();
@@ -1178,6 +1180,7 @@ function renderFunctiebeschrijving(l) {
           </div>
         </div>
       </div>` : `<div style="font-size:13px;color:var(--gray-400);margin-bottom:12px">Nog geen ondertekende versie geüpload.</div>`}
+      ${magBeheren() ? `
       <div class="upload-zone" id="fb-upload-zone" onclick="document.getElementById('fb-file-input').click()"
         ondragover="event.preventDefault();this.classList.add('drag')"
         ondragleave="this.classList.remove('drag')"
@@ -1187,7 +1190,7 @@ function renderFunctiebeschrijving(l) {
         <p style="font-size:11px">PDF, max. 10 MB</p>
       </div>
       <input type="file" id="fb-file-input" style="display:none" accept=".pdf" onchange="handleFBSelect(event,'${l.id}')">
-      <div id="fb-upload-status" style="margin-top:8px;font-size:13px"></div>
+      <div id="fb-upload-status" style="margin-top:8px;font-size:13px"></div>` : ''}
     </div>
     <div class="card">
       <div class="card-title" style="margin-bottom:12px">Basisgegevens</div>
