@@ -844,16 +844,8 @@ async function deleteItem(listId, itemId) {
 async function uploadFile(sollicitantId, sollicitantNaam, file) {
   const safeName = sollicitantNaam.replace(/[^a-zA-Z0-9._-]/g, '_');
   const folder = `${safeName}_${sollicitantId}`;
-  const driveId = LIST_IDS.SOL_Bijlagen;
-  // Create folder if not exists
-  try { await graphPost(`/sites/${CONFIG.siteId}/drive/root:/${folder}:/children`, { name: folder, folder: {}, '@microsoft.graph.conflictBehavior': 'fail' }); } catch {}
-  // Upload file
-  const arrayBuf = await file.arrayBuffer();
-  const r = await fetch(`https://graph.microsoft.com/v1.0/sites/${CONFIG.siteId}/drive/root:/${folder}/${file.name}:/content`, {
-    method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': file.type || 'application/octet-stream' }, body: arrayBuf
-  });
-  if (!r.ok) throw new Error('Upload mislukt');
-  return r.json();
+  // De map wordt automatisch aangemaakt bij de upload
+  return uploadFileToPath(folder, file.name, file);
 }
 
 function magBeheren() { return ['directeur','systeembeheerder'].includes(String(userAccess?.rol||'').toLowerCase()); }
